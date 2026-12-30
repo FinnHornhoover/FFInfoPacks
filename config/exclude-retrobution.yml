@@ -207,7 +207,6 @@ weaponitem:
   - 810
 vehicleitem:
   - -1
-generalitem:
-  - 164
+generalitem: []
 chestitem:
   - -1
