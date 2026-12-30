@@ -63,6 +63,14 @@ extra_npcs:
     z: -5686
     angle: 0
     instance_id: 0
+  3452:
+    name: Jolly Holly
+    event_name: Knishmas
+    x: 395074
+    y: 327118
+    z: -5686
+    angle: 0
+    instance_id: 0
   3267:
     name: Gunter
     event_name: Knishmas
@@ -73,6 +81,14 @@ extra_npcs:
     instance_id: 0
   3311:
     name: Sour Ron
+    event_name: Knishmas
+    x: 389997
+    y: 357650
+    z: -5375
+    angle: 0
+    instance_id: 0
+  3148:
+    name: Chowder
     event_name: Knishmas
     x: 389997
     y: 357650
