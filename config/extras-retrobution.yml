@@ -23,78 +23,682 @@ extra_npcs:
     z: -5388
     angle: 0
     instance_id: 0
-  693:
-    name: Fusion Ice King's Secret Lair
-    event_name: Knishmas
-    x: 395074
-    y: 327118
-    z: -5686
-    angle: 0
-    instance_id: 0
-  1588:
-    name: Fusion Gunter's Secret Lair
-    event_name: Knishmas
-    x: 395074
-    y: 327118
-    z: -5686
-    angle: 0
-    instance_id: 0
-  1597:
-    name: The Spire
-    event_name: Knishmas
-    x: 395074
-    y: 327118
-    z: -5686
-    angle: 0
-    instance_id: 0
-  2567:
-    name: Ice King
-    event_name: Knishmas
-    x: 398245
-    y: 293811
-    z: -4941
-    angle: 0
-    instance_id: 143
-  3269:
-    name: Ice King
-    event_name: Knishmas
-    x: 395074
-    y: 327118
-    z: -5686
-    angle: 0
-    instance_id: 0
   3452:
     name: Jolly Holly
     event_name: Knishmas
-    x: 395074
-    y: 327118
-    z: -5686
-    angle: 0
-    instance_id: 0
+    placements:
+      - x: 395840
+        y: 324095
+        z: -5581
+        angle: 85
+        instance_id: 0
+  3453:
+    name: NPC 3453
+    event_name: Knishmas
+    placements:
+      - x: 524257
+        y: 442632
+        z: 1626
+        angle: -112
+        instance_id: 0
+      - x: 110330
+        y: 249398
+        z: -2556
+        angle: -64
+        instance_id: 0
+      - x: 385247
+        y: 432556
+        z: 488
+        angle: -59
+        instance_id: 0
+      - x: 260502
+        y: 324547
+        z: -4364
+        angle: -124
+        instance_id: 0
+      - x: 611500
+        y: 607751
+        z: -2927
+        angle: 127
+        instance_id: 0
+      - x: 210465
+        y: 648753
+        z: 4325
+        angle: -23
+        instance_id: 0
+  3303:
+    name: Puckerberry Overlord
+    event_name: Knishmas
+    placements:
+      - x: 524251
+        y: 442793
+        z: 1645
+        angle: -82
+        instance_id: 0
+  3297:
+    name: Puckerberry Overlord
+    event_name: Knishmas
+    placements:
+      - x: 109889
+        y: 245248
+        z: -2331
+        angle: 1
+        instance_id: 0
+  3291:
+    name: Puckerberry Overlord
+    event_name: Knishmas
+    placements:
+      - x: 385250
+        y: 432275
+        z: 488
+        angle: -93
+        instance_id: 0
+  3183:
+    name: Shipwrecker
+    event_name: Knishmas
+    placements:
+      - x: 393796
+        y: 326102
+        z: -5680
+        angle: 0
+        instance_id: 0
+      - x: 395472
+        y: 324578
+        z: -5581
+        angle: 0
+        instance_id: 0
+      - x: 393213
+        y: 320380
+        z: 10489
+        angle: 0
+        instance_id: 0
+      - x: 391956
+        y: 322540
+        z: 10942
+        angle: 0
+        instance_id: 0
+      - x: 391696
+        y: 322863
+        z: 10946
+        angle: 309
+        instance_id: 666
+      - x: 381710
+        y: 331825
+        z: 424
+        angle: 154
+        instance_id: 666
+      - x: 394737
+        y: 328815
+        z: -5603
+        angle: 0
+        instance_id: 0
+      - x: 394739
+        y: 329218
+        z: -5656
+        angle: 0
+        instance_id: 0
+      - x: 392028
+        y: 328208
+        z: -5565
+        angle: 0
+        instance_id: 0
+      - x: 391044
+        y: 329907
+        z: -5618
+        angle: 0
+        instance_id: 0
+      - x: 397250
+        y: 325645
+        z: -5638
+        angle: 0
+        instance_id: 0
+      - x: 393620
+        y: 325253
+        z: -5481
+        angle: 0
+        instance_id: 0
+      - x: 394478
+        y: 323843
+        z: -5618
+        angle: 0
+        instance_id: 0
+      - x: 394437
+        y: 323759
+        z: -5619
+        angle: -144
+        instance_id: 666
+      - x: 394375
+        y: 323656
+        z: -5619
+        angle: -325
+        instance_id: 666
+  2587:
+    name: Morbucks Accountant
+    event_name: Knishmas
+    placements:
+      - x: 392286
+        y: 325127
+        z: -5481
+        angle: -89
+        instance_id: 0
+  3293:
+    name: Numbuh Five's Gift Box
+    event_name: Knishmas
+    placements:
+      - x: 392683
+        y: 392059
+        z: -5686
+        angle: 208
+        instance_id: 0
+      - x: 392184
+        y: 333426
+        z: 6430
+        angle: 254
+        instance_id: 0
+      - x: 385138
+        y: 323245
+        z: 1796
+        angle: -41
+        instance_id: 0
+      - x: 389198
+        y: 323628
+        z: 1488
+        angle: -61
+        instance_id: 0
+      - x: 391749
+        y: 316789
+        z: -3005
+        angle: 133
+        instance_id: 0
+      - x: 388312
+        y: 329718
+        z: -475
+        angle: 271
+        instance_id: 0
+      - x: 415148
+        y: 380477
+        z: -5253
+        angle: 276
+        instance_id: 0
+      - x: 389623
+        y: 361856
+        z: -5686
+        angle: 218
+        instance_id: 0
+      - x: 390005
+        y: 348348
+        z: -5686
+        angle: 179
+        instance_id: 0
+      - x: 391856
+        y: 371453
+        z: -5686
+        angle: -91
+        instance_id: 0
+      - x: 381105
+        y: 440298
+        z: -5686
+        angle: -181
+        instance_id: 0
+      - x: 392714
+        y: 427872
+        z: -5686
+        angle: 265
+        instance_id: 0
+  3292:
+    name: Puckerberry Overlord
+    event_name: Knishmas
+    placements:
+      - x: 393768
+        y: 392152
+        z: -5686
+        angle: 144
+        instance_id: 0
+      - x: 386595
+        y: 317864
+        z: 10453
+        angle: -270
+        instance_id: 0
+      - x: 387446
+        y: 316590
+        z: 10435
+        angle: 20
+        instance_id: 0
+      - x: 392302
+        y: 335704
+        z: 6389
+        angle: 62
+        instance_id: 0
+      - x: 394565
+        y: 321102
+        z: 165
+        angle: -156
+        instance_id: 0
+      - x: 389314
+        y: 328074
+        z: -610
+        angle: 151
+        instance_id: 0
+      - x: 392970
+        y: 327218
+        z: -4419
+        angle: 234
+        instance_id: 0
+      - x: 422897
+        y: 379479
+        z: -5277
+        angle: 179
+        instance_id: 0
+      - x: 415096
+        y: 372293
+        z: -5272
+        angle: 182
+        instance_id: 0
+      - x: 390375
+        y: 361819
+        z: -5686
+        angle: 161
+        instance_id: 0
+      - x: 398602
+        y: 348793
+        z: -5462
+        angle: 88
+        instance_id: 0
+      - x: 398524
+        y: 331475
+        z: -5686
+        angle: 152
+        instance_id: 0
+      - x: 380063
+        y: 441581
+        z: -5687
+        angle: 88
+        instance_id: 0
+      - x: 393672
+        y: 440639
+        z: -5690
+        angle: 88
+        instance_id: 0
+      - x: 393707
+        y: 422696
+        z: -5694
+        angle: 88
+        instance_id: 0
+      - x: 393749
+        y: 410506
+        z: -5686
+        angle: 89
+        instance_id: 0
+      - x: 393718
+        y: 372534
+        z: -5686
+        angle: -271
+        instance_id: 0
+  1598:
+    name: Pokey Oaks South
+    event_name: Knishmas
+    placements:
+      - x: 391757
+        y: 294149
+        z: -4922
+        angle: 93
+        instance_id: 666
+      - x: 390743
+        y: 296284
+        z: -4735
+        angle: -354
+        instance_id: 144
+  700:
+    name: Suspicious Time Traveller
+    event_name: Knishmas
+    placements:
+      - x: 398244
+        y: 293810
+        z: -4940
+        angle: 61
+        instance_id: 143
+      - x: 397584
+        y: 293439
+        z: -4946
+        angle: 108
+        instance_id: 666
+      - x: 390479
+        y: 324303
+        z: 11202
+        angle: 47
+        instance_id: 0
+      - x: 382647
+        y: 318938
+        z: -1316
+        angle: 52
+        instance_id: 0
+      - x: 398053
+        y: 293438
+        z: -4932
+        angle: -165
+        instance_id: 142
+  1593:
+    name: Pokey Oaks South
+    event_name: Knishmas
+    placements:
+      - x: 398244
+        y: 293810
+        z: -4940
+        angle: 61
+        instance_id: 143
+  3165:
+    name: Bubbie_Out
+    event_name: Knishmas
+    placements:
+      - x: 383721
+        y: 319273
+        z: 10519
+        angle: -80
+        instance_id: 0
+  693:
+    name: Fusion Ice King's Secret Lair
+    event_name: Knishmas
+    placements:
+      - x: 397341
+        y: 293483
+        z: -4948
+        angle: -243
+        instance_id: 666
+      - x: 382647
+        y: 318938
+        z: -1316
+        angle: 52
+        instance_id: 0
+  1906:
+    name: Jerry Morbucks
+    event_name: Knishmas
+    placements:
+      - x: 395105
+        y: 322734
+        z: -5581
+        angle: 196
+        instance_id: 0
+  3164:
+    name: Bubbie_In
+    event_name: Knishmas
+    placements:
+      - x: 388330
+        y: 329161
+        z: -503
+        angle: 204
+        instance_id: 0
+  1597:
+    name: The Spire
+    event_name: Knishmas
+    placements:
+      - x: 389766
+        y: 315785
+        z: 10656
+        angle: 24
+        instance_id: 0
+  1588:
+    name: Fusion Gunter's Secret Lair
+    event_name: Knishmas
+    placements:
+      - x: 390475
+        y: 324307
+        z: 11213
+        angle: 49
+        instance_id: 0
+  3294:
+    name: Billy's Gift Box
+    event_name: Knishmas
+    placements:
+      - x: 396705
+        y: 337184
+        z: 6198
+        angle: -10
+        instance_id: 0
+      - x: 386929
+        y: 320057
+        z: -1785
+        angle: 102
+        instance_id: 0
+      - x: 387247
+        y: 325941
+        z: -715
+        angle: 224
+        instance_id: 0
+  3124:
+    name: Ruby Banker
+    event_name: Knishmas
+    placements:
+      - x: 393106
+        y: 325768
+        z: -5481
+        angle: 0
+        instance_id: 0
+  2507:
+    name: Emerald Banker
+    event_name: Knishmas
+    placements:
+      - x: 393251
+        y: 325773
+        z: -5481
+        angle: 0
+        instance_id: 0
+  3129:
+    name: Sapphire Banker
+    event_name: Knishmas
+    placements:
+      - x: 393387
+        y: 325770
+        z: -5481
+        angle: 0
+        instance_id: 0
+  2586:
+    name: Gold Banker
+    event_name: Knishmas
+    placements:
+      - x: 393516
+        y: 325768
+        z: -5481
+        angle: 0
+        instance_id: 0
+  1982:
+    name: Power Shopkeeper
+    event_name: Knishmas
+    placements:
+      - x: 394779
+        y: 325013
+        z: -5581
+        angle: 290
+        instance_id: 0
   3267:
     name: Gunter
     event_name: Knishmas
-    x: 395074
-    y: 327118
-    z: -5686
-    angle: 0
-    instance_id: 0
+    placements:
+      - x: 394517
+        y: 328076
+        z: -5182
+        angle: 258
+        instance_id: 0
+  3269:
+    name: Ice King
+    event_name: Knishmas
+    placements:
+      - x: 395209
+        y: 327807
+        z: -5489
+        angle: 240
+        instance_id: 0
+  3405:
+    name: Puckerberry Overlords
+    event_name: Knishmas
+    placements:
+      - x: 388344
+        y: 354866
+        z: -5686
+        angle: 320
+        instance_id: 0
+      - x: 386832
+        y: 353838
+        z: -5637
+        angle: 44
+        instance_id: 0
+      - x: 387399
+        y: 355916
+        z: -5686
+        angle: 222
+        instance_id: 0
+      - x: 392502
+        y: 361008
+        z: -5686
+        angle: 122
+        instance_id: 0
+      - x: 392872
+        y: 360237
+        z: -5686
+        angle: 45
+        instance_id: 0
+      - x: 391187
+        y: 356494
+        z: -5686
+        angle: -86
+        instance_id: 0
+      - x: 388988
+        y: 356915
+        z: -5686
+        angle: 55
+        instance_id: 0
+      - x: 395208
+        y: 356120
+        z: -5686
+        angle: 268
+        instance_id: 0
+      - x: 393475
+        y: 354989
+        z: -5637
+        angle: -134
+        instance_id: 0
+      - x: 389819
+        y: 357507
+        z: -5374
+        angle: -181
+        instance_id: 0
+      - x: 390013
+        y: 357383
+        z: -5374
+        angle: -181
+        instance_id: 0
+      - x: 390184
+        y: 357506
+        z: -5374
+        angle: -181
+        instance_id: 0
   3311:
     name: Sour Ron
     event_name: Knishmas
-    x: 389997
-    y: 357650
-    z: -5375
-    angle: 0
-    instance_id: 0
+    placements:
+      - x: 390001
+        y: 357612
+        z: -5374
+        angle: -179
+        instance_id: 0
+  1587:
+    name: Pokey Oaks South
+    event_name: Knishmas
+    placements:
+      - x: 398053
+        y: 293438
+        z: -4932
+        angle: -165
+        instance_id: 142
+  3417:
+    name: Shmingerbread House
+    event_name: Knishmas
+    placements:
+      - x: 385251
+        y: 357624
+        z: -5686
+        angle: -90
+        instance_id: 0
   3148:
     name: Chowder
     event_name: Knishmas
-    x: 389997
-    y: 357650
-    z: -5375
-    angle: 0
-    instance_id: 0
+    placements:
+      - x: 385793
+        y: 357500
+        z: -5686
+        angle: -133
+        instance_id: 0
+  3403:
+    name: Kimchi
+    event_name: Knishmas
+    placements:
+      - x: 385826
+        y: 357412
+        z: -5686
+        angle: -114
+        instance_id: 0
+  3123:
+    name: Schnitzel
+    event_name: Knishmas
+    placements:
+      - x: 388991
+        y: 358606
+        z: -5686
+        angle: 133
+        instance_id: 0
+  3295:
+    name: Puckerberry Overlord
+    event_name: Knishmas
+    placements:
+      - x: 260494
+        y: 324771
+        z: -4364
+        angle: -54
+        instance_id: 0
+  3305:
+    name: Puckerberry Overlord
+    event_name: Knishmas
+    placements:
+      - x: 611578
+        y: 607877
+        z: -2933
+        angle: 116
+        instance_id: 0
+  3307:
+    name: Puckerberry Overlord
+    event_name: Knishmas
+    placements:
+      - x: 211650
+        y: 652009
+        z: 6070
+        angle: -4
+        instance_id: 0
+  641:
+    name: Resurrect 'Em
+    event_name: Knishmas
+    placements:
+      - x: 749778
+        y: 653444
+        z: -7760
+        angle: -99
+        instance_id: 130
+  3128:
+    name: Schnitzel
+    event_name: Knishmas
+    placements:
+      - x: 749808
+        y: 654274
+        z: -7793
+        angle: 8
+        instance_id: 130
+  2986:
+    name: Location A715
+    event_name: Knishmas
+    placements:
+      - x: 749793
+        y: 654043
+        z: -7791
+        angle: 5
+        instance_id: 130
   3411:
     name: Party Planner
     event_name: BirthdayBash
@@ -208,70 +812,977 @@ extra_mobs:
     z: -4851
     angle: 0
     instance_id: 0
-  58:
-    name: Penguin Pest
-    event_name: Knishmas
-    x: 395074
-    y: 327118
-    z: -5686
-    angle: 0
-    instance_id: 0
   150:
     name: Frozen Fowl
     event_name: Knishmas
-    x: 395074
-    y: 327118
-    z: -5686
-    angle: 0
-    instance_id: 0
-  252:
-    name: Fusion Ice King
+    placements:
+      - x: 396113
+        y: 334304
+        z: 2713
+        angle: 249
+        instance_id: 0
+      - x: 379412
+        y: 329500
+        z: 3704
+        angle: 52
+        instance_id: 0
+      - x: 386016
+        y: 335797
+        z: 5090
+        angle: 86
+        instance_id: 0
+      - x: 401173
+        y: 288840
+        z: -4896
+        angle: -259
+        instance_id: 143
+      - x: 402163
+        y: 289765
+        z: -4887
+        angle: -137
+        instance_id: 143
+      - x: 401467
+        y: 290806
+        z: -4896
+        angle: -96
+        instance_id: 143
+      - x: 400466
+        y: 289953
+        z: -4906
+        angle: -264
+        instance_id: 143
+      - x: 398462
+        y: 291980
+        z: -4930
+        angle: -64
+        instance_id: 143
+      - x: 399257
+        y: 290127
+        z: -4919
+        angle: -3
+        instance_id: 143
+      - x: 399561
+        y: 293528
+        z: -4929
+        angle: 146
+        instance_id: 143
+      - x: 400940
+        y: 291883
+        z: -4910
+        angle: 113
+        instance_id: 143
+      - x: 400292
+        y: 292332
+        z: -4920
+        angle: 113
+        instance_id: 143
+      - x: 398992
+        y: 291450
+        z: -4924
+        angle: 173
+        instance_id: 143
+      - x: 385075
+        y: 320942
+        z: 10461
+        angle: -134
+        instance_id: 0
+      - x: 390331
+        y: 323420
+        z: 11202
+        angle: 73
+        instance_id: 0
+      - x: 387527
+        y: 323956
+        z: 11003
+        angle: -149
+        instance_id: 0
+      - x: 389434
+        y: 322345
+        z: 11000
+        angle: -302
+        instance_id: 0
+      - x: 388392
+        y: 322487
+        z: 11025
+        angle: -297
+        instance_id: 0
+      - x: 387678
+        y: 321214
+        z: 11064
+        angle: -297
+        instance_id: 0
+      - x: 384838
+        y: 315147
+        z: 10241
+        angle: 9
+        instance_id: 0
+      - x: 382747
+        y: 317713
+        z: 10127
+        angle: -188
+        instance_id: 0
+      - x: 382607
+        y: 316010
+        z: 10264
+        angle: -188
+        instance_id: 0
+      - x: 383218
+        y: 316732
+        z: 10192
+        angle: 183
+        instance_id: 0
+      - x: 384115
+        y: 318509
+        z: 10516
+        angle: -188
+        instance_id: 0
+      - x: 384959
+        y: 319305
+        z: 10485
+        angle: -322
+        instance_id: 0
+      - x: 385893
+        y: 317265
+        z: 10477
+        angle: -233
+        instance_id: 0
+      - x: 379095
+        y: 325947
+        z: 7531
+        angle: -35
+        instance_id: 0
+      - x: 381184
+        y: 325216
+        z: 7564
+        angle: -56
+        instance_id: 0
+      - x: 381961
+        y: 326385
+        z: 7617
+        angle: -144
+        instance_id: 0
+      - x: 381128
+        y: 327880
+        z: 7632
+        angle: 259
+        instance_id: 0
+      - x: 380400
+        y: 329012
+        z: 7633
+        angle: -215
+        instance_id: 0
+      - x: 381303
+        y: 328705
+        z: 7651
+        angle: 224
+        instance_id: 0
+      - x: 381029
+        y: 326752
+        z: 7600
+        angle: -36
+        instance_id: 0
+      - x: 380024
+        y: 325867
+        z: 7554
+        angle: -39
+        instance_id: 0
+      - x: 392968
+        y: 333714
+        z: 6416
+        angle: 107
+        instance_id: 0
+      - x: 392520
+        y: 334997
+        z: 6405
+        angle: 41
+        instance_id: 0
+      - x: 394945
+        y: 329626
+        z: 6661
+        angle: -5
+        instance_id: 0
+      - x: 399656
+        y: 328485
+        z: 6659
+        angle: 261
+        instance_id: 0
+      - x: 396888
+        y: 330115
+        z: 6619
+        angle: 204
+        instance_id: 0
+      - x: 394292
+        y: 332880
+        z: 6426
+        angle: 148
+        instance_id: 0
+      - x: 393773
+        y: 334640
+        z: 6399
+        angle: 104
+        instance_id: 0
+      - x: 393253
+        y: 330762
+        z: 6272
+        angle: 100
+        instance_id: 0
+      - x: 393494
+        y: 329819
+        z: 6233
+        angle: -13
+        instance_id: 0
+      - x: 394200
+        y: 329265
+        z: 6213
+        angle: -13
+        instance_id: 0
+      - x: 394874
+        y: 335825
+        z: 6354
+        angle: 58
+        instance_id: 0
+      - x: 396335
+        y: 328807
+        z: 6677
+        angle: -80
+        instance_id: 0
+      - x: 394011
+        y: 335549
+        z: 6372
+        angle: 80
+        instance_id: 0
+      - x: 395320
+        y: 334596
+        z: 6379
+        angle: -2
+        instance_id: 0
+      - x: 395072
+        y: 333329
+        z: 6408
+        angle: -2
+        instance_id: 0
+      - x: 395609
+        y: 332169
+        z: 6415
+        angle: -2
+        instance_id: 0
+      - x: 396175
+        y: 331376
+        z: 6567
+        angle: -2
+        instance_id: 0
+      - x: 397495
+        y: 331558
+        z: 6541
+        angle: -2
+        instance_id: 0
+      - x: 398037
+        y: 329254
+        z: 6638
+        angle: 31
+        instance_id: 0
+      - x: 398889
+        y: 330580
+        z: 6571
+        angle: 33
+        instance_id: 0
+      - x: 400044
+        y: 329525
+        z: 6605
+        angle: 17
+        instance_id: 0
+      - x: 401396
+        y: 333851
+        z: 6362
+        angle: 2
+        instance_id: 0
+      - x: 401357
+        y: 330241
+        z: 6437
+        angle: 168
+        instance_id: 0
+      - x: 404056
+        y: 331716
+        z: 6372
+        angle: -21
+        instance_id: 0
+      - x: 401523
+        y: 332470
+        z: 6395
+        angle: -5
+        instance_id: 0
+      - x: 402509
+        y: 332620
+        z: 6377
+        angle: 111
+        instance_id: 0
+      - x: 403442
+        y: 331153
+        z: 6392
+        angle: 49
+        instance_id: 0
+      - x: 401398
+        y: 331326
+        z: 6410
+        angle: 49
+        instance_id: 0
+      - x: 381901
+        y: 328960
+        z: 3765
+        angle: 174
+        instance_id: 0
+      - x: 381218
+        y: 329355
+        z: 3776
+        angle: 94
+        instance_id: 0
+      - x: 378876
+        y: 328192
+        z: 3721
+        angle: 127
+        instance_id: 0
+      - x: 380388
+        y: 328838
+        z: 3784
+        angle: 51
+        instance_id: 0
+      - x: 381360
+        y: 328148
+        z: 3772
+        angle: 101
+        instance_id: 0
+      - x: 384550
+        y: 319855
+        z: 1782
+        angle: 221
+        instance_id: 0
+      - x: 385118
+        y: 319588
+        z: 1754
+        angle: -132
+        instance_id: 0
+      - x: 392584
+        y: 320856
+        z: 1648
+        angle: -103
+        instance_id: 0
+      - x: 394304
+        y: 316090
+        z: 1729
+        angle: 80
+        instance_id: 0
+      - x: 382218
+        y: 313664
+        z: 1536
+        angle: -248
+        instance_id: 0
+      - x: 391781
+        y: 318955
+        z: 1545
+        angle: -250
+        instance_id: 0
+      - x: 389821
+        y: 315204
+        z: 1230
+        angle: -31
+        instance_id: 0
+      - x: 385342
+        y: 312252
+        z: 1383
+        angle: 57
+        instance_id: 0
+      - x: 384200
+        y: 313119
+        z: 1422
+        angle: 271
+        instance_id: 0
+      - x: 385987
+        y: 313422
+        z: 1296
+        angle: 221
+        instance_id: 0
+      - x: 390798
+        y: 315917
+        z: 1338
+        angle: 275
+        instance_id: 0
+      - x: 387056
+        y: 318559
+        z: 1105
+        angle: 161
+        instance_id: 0
+      - x: 381291
+        y: 315464
+        z: 1539
+        angle: -221
+        instance_id: 0
+      - x: 386402
+        y: 314823
+        z: 1225
+        angle: -155
+        instance_id: 0
+      - x: 388502
+        y: 319102
+        z: 1299
+        angle: -151
+        instance_id: 0
+      - x: 388374
+        y: 315495
+        z: 1124
+        angle: -133
+        instance_id: 0
+      - x: 390739
+        y: 314720
+        z: 1290
+        angle: 258
+        instance_id: 0
+      - x: 392449
+        y: 314325
+        z: 1570
+        angle: 163
+        instance_id: 0
+      - x: 392647
+        y: 316025
+        z: 1597
+        angle: 114
+        instance_id: 0
+      - x: 391143
+        y: 320900
+        z: 1541
+        angle: -16
+        instance_id: 0
+      - x: 382375
+        y: 317845
+        z: 1391
+        angle: -154
+        instance_id: 0
+      - x: 384290
+        y: 318505
+        z: 1236
+        angle: -94
+        instance_id: 0
+      - x: 389680
+        y: 313871
+        z: 1180
+        angle: -132
+        instance_id: 0
+      - x: 393429
+        y: 316985
+        z: 1659
+        angle: 28
+        instance_id: 0
+      - x: 394136
+        y: 317635
+        z: 1713
+        angle: 52
+        instance_id: 0
+      - x: 392137
+        y: 316601
+        z: 1556
+        angle: 219
+        instance_id: 0
+      - x: 393277
+        y: 318555
+        z: 1652
+        angle: 136
+        instance_id: 0
+      - x: 392098
+        y: 317368
+        z: 1539
+        angle: 136
+        instance_id: 0
+      - x: 390726
+        y: 319812
+        z: 1483
+        angle: 126
+        instance_id: 0
+      - x: 389839
+        y: 320832
+        z: 1438
+        angle: -110
+        instance_id: 0
+      - x: 389308
+        y: 321283
+        z: 1407
+        angle: -217
+        instance_id: 0
+  58:
+    name: Penguin Pest
     event_name: Knishmas
-    x: 398137
-    y: 293401
-    z: -4941
-    angle: 0
-    instance_id: 142
-  353:
-    name: Fusion Ice King
-    event_name: Knishmas
-    x: 390744
-    y: 296285
-    z: -4735
-    angle: 0
-    instance_id: 144
-  344:
-    name: Fusion Gunter
-    event_name: Knishmas
-    x: 398245
-    y: 293811
-    z: -4941
-    angle: 0
-    instance_id: 143
+    placements:
+      - x: 389634
+        y: 317809
+        z: -3038
+        angle: 267
+        instance_id: 0
+      - x: 395784
+        y: 322251
+        z: 96
+        angle: -130
+        instance_id: 0
+      - x: 394872
+        y: 323432
+        z: 193
+        angle: 180
+        instance_id: 0
+      - x: 397091
+        y: 325782
+        z: 55
+        angle: -246
+        instance_id: 0
+      - x: 401328
+        y: 325963
+        z: 143
+        angle: -131
+        instance_id: 0
+      - x: 400088
+        y: 324065
+        z: -65
+        angle: 163
+        instance_id: 0
+      - x: 402587
+        y: 325063
+        z: 106
+        angle: 133
+        instance_id: 0
+      - x: 401917
+        y: 325532
+        z: 125
+        angle: 81
+        instance_id: 0
+      - x: 400345
+        y: 325121
+        z: 44
+        angle: 71
+        instance_id: 0
+      - x: 401159
+        y: 324978
+        z: 56
+        angle: 67
+        instance_id: 0
+      - x: 400800
+        y: 324212
+        z: -28
+        angle: 2
+        instance_id: 0
+      - x: 401436
+        y: 323552
+        z: -64
+        angle: -111
+        instance_id: 0
+      - x: 390317
+        y: 317561
+        z: -3040
+        angle: -58
+        instance_id: 0
+      - x: 389834
+        y: 318240
+        z: -3041
+        angle: -30
+        instance_id: 0
+      - x: 399348
+        y: 289965
+        z: -4918
+        angle: 292
+        instance_id: 142
+      - x: 400989
+        y: 290145
+        z: -4900
+        angle: 188
+        instance_id: 142
+      - x: 401246
+        y: 291487
+        z: -4900
+        angle: 72
+        instance_id: 142
+      - x: 399890
+        y: 290759
+        z: -4913
+        angle: 196
+        instance_id: 142
+      - x: 400341
+        y: 292248
+        z: -4918
+        angle: 85
+        instance_id: 142
+      - x: 398776
+        y: 291684
+        z: -4926
+        angle: 8
+        instance_id: 142
+      - x: 399617
+        y: 294546
+        z: -4928
+        angle: 109
+        instance_id: 142
+      - x: 399508
+        y: 293582
+        z: -4929
+        angle: 138
+        instance_id: 142
+      - x: 384482
+        y: 318296
+        z: -1549
+        angle: 179
+        instance_id: 0
+      - x: 381725
+        y: 331864
+        z: 423
+        angle: -169
+        instance_id: 0
+      - x: 383845
+        y: 320074
+        z: -1505
+        angle: 318
+        instance_id: 0
+      - x: 387080
+        y: 321765
+        z: -1881
+        angle: 88
+        instance_id: 0
+      - x: 385117
+        y: 323796
+        z: -1670
+        angle: 116
+        instance_id: 0
+      - x: 386555
+        y: 327230
+        z: -229
+        angle: 288
+        instance_id: 0
+      - x: 384242
+        y: 328900
+        z: 116
+        angle: 21
+        instance_id: 0
+      - x: 381030
+        y: 330040
+        z: -62
+        angle: 169
+        instance_id: 0
+      - x: 380312
+        y: 331246
+        z: -30
+        angle: 105
+        instance_id: 0
+      - x: 378111
+        y: 331087
+        z: -5
+        angle: -63
+        instance_id: 0
+      - x: 378890
+        y: 329800
+        z: -83
+        angle: 127
+        instance_id: 0
+      - x: 377450
+        y: 329172
+        z: -124
+        angle: -61
+        instance_id: 0
+      - x: 378478
+        y: 328182
+        z: -145
+        angle: -16
+        instance_id: 0
+      - x: 378436
+        y: 325918
+        z: -206
+        angle: 218
+        instance_id: 0
+      - x: 379136
+        y: 326686
+        z: -177
+        angle: 353
+        instance_id: 0
+      - x: 379695
+        y: 325927
+        z: -197
+        angle: 246
+        instance_id: 0
+      - x: 380243
+        y: 326569
+        z: -175
+        angle: 159
+        instance_id: 0
+      - x: 380309
+        y: 327592
+        z: -145
+        angle: 277
+        instance_id: 0
+      - x: 383053
+        y: 329067
+        z: 42
+        angle: 239
+        instance_id: 0
+      - x: 383204
+        y: 330103
+        z: 89
+        angle: 118
+        instance_id: 0
+      - x: 382240
+        y: 329921
+        z: 16
+        angle: 52
+        instance_id: 0
+      - x: 381531
+        y: 328619
+        z: -85
+        angle: 326
+        instance_id: 0
+      - x: 382488
+        y: 326981
+        z: -82
+        angle: 244
+        instance_id: 0
+      - x: 383462
+        y: 327742
+        z: 18
+        angle: 204
+        instance_id: 0
+      - x: 386051
+        y: 330292
+        z: -71
+        angle: -310
+        instance_id: 0
+      - x: 384925
+        y: 329863
+        z: -55
+        angle: -85
+        instance_id: 0
+      - x: 385757
+        y: 329628
+        z: -90
+        angle: -66
+        instance_id: 0
+      - x: 386596
+        y: 329553
+        z: -118
+        angle: -15
+        instance_id: 0
+      - x: 385702
+        y: 328173
+        z: -160
+        angle: -121
+        instance_id: 0
+      - x: 385405
+        y: 326950
+        z: -212
+        angle: 329
+        instance_id: 0
+      - x: 390680
+        y: 328803
+        z: -3510
+        angle: -7
+        instance_id: 0
+      - x: 389865
+        y: 329004
+        z: -3465
+        angle: -238
+        instance_id: 0
   442:
     name: Fusion Gunter
     event_name: Knishmas
-    x: 390744
-    y: 296285
-    z: -4735
-    angle: 0
-    instance_id: 144
+    placements:
+      - x: 392274
+        y: 289988
+        z: -4902
+        angle: 137
+        instance_id: 144
+      - x: 392216
+        y: 290399
+        z: -4903
+        angle: -212
+        instance_id: 23
+      - x: 392154
+        y: 289892
+        z: -4903
+        angle: -144
+        instance_id: 23
+  353:
+    name: Fusion Ice King
+    event_name: Knishmas
+    placements:
+      - x: 392728
+        y: 290348
+        z: -4897
+        angle: 110
+        instance_id: 144
+      - x: 391977
+        y: 290780
+        z: -4903
+        angle: -212
+        instance_id: 23
+      - x: 392418
+        y: 290256
+        z: -4903
+        angle: -144
+        instance_id: 23
   446:
     name: Frosty Fowl
     event_name: Knishmas
-    x: 390744
-    y: 296285
-    z: -4735
-    angle: 0
-    instance_id: 144
+    placements:
+      - x: 392601
+        y: 290492
+        z: -4899
+        angle: 133
+        instance_id: 144
+      - x: 391077
+        y: 290003
+        z: -4915
+        angle: 128
+        instance_id: 144
+      - x: 388095
+        y: 293869
+        z: -4955
+        angle: -26
+        instance_id: 144
+      - x: 393786
+        y: 292548
+        z: -4903
+        angle: 22
+        instance_id: 144
+      - x: 388464
+        y: 290453
+        z: -4940
+        angle: 264
+        instance_id: 144
+      - x: 389602
+        y: 289785
+        z: -4925
+        angle: 262
+        instance_id: 144
+      - x: 389080
+        y: 295208
+        z: -4946
+        angle: 16
+        instance_id: 144
+      - x: 390758
+        y: 289084
+        z: -4909
+        angle: 97
+        instance_id: 144
+      - x: 393707
+        y: 291236
+        z: -4893
+        angle: 43
+        instance_id: 144
+      - x: 387639
+        y: 292819
+        z: -4956
+        angle: 143
+        instance_id: 144
+      - x: 392043
+        y: 295366
+        z: -4914
+        angle: 143
+        instance_id: 144
+      - x: 390313
+        y: 289624
+        z: -4919
+        angle: 187
+        instance_id: 144
+      - x: 392518
+        y: 291559
+        z: -4902
+        angle: 156
+        instance_id: 144
+      - x: 390153
+        y: 291878
+        z: -4927
+        angle: 156
+        instance_id: 144
+      - x: 391242
+        y: 292890
+        z: -4926
+        angle: 156
+        instance_id: 144
+      - x: 391561
+        y: 294040
+        z: -4924
+        angle: 159
+        instance_id: 144
+      - x: 389498
+        y: 293060
+        z: -4940
+        angle: 153
+        instance_id: 144
+  344:
+    name: Fusion Gunter
+    event_name: Knishmas
+    placements:
+      - x: 401226
+        y: 290146
+        z: -4897
+        angle: -66
+        instance_id: 143
   1158:
     name: Ice Titan
     event_name: Knishmas
-    x: 395074
-    y: 327118
-    z: -5686
-    angle: 0
-    instance_id: 0
+    placements:
+      - x: 385061
+        y: 316966
+        z: 10502
+        angle: 122
+        instance_id: 0
+      - x: 379943
+        y: 327473
+        z: 7785
+        angle: 277
+        instance_id: 0
+      - x: 397173
+        y: 327287
+        z: 6734
+        angle: 144
+        instance_id: 0
+      - x: 402383
+        y: 330660
+        z: 6415
+        angle: -3
+        instance_id: 0
+      - x: 402555
+        y: 333700
+        z: 6348
+        angle: 135
+        instance_id: 0
+      - x: 387300
+        y: 316497
+        z: 1110
+        angle: 54
+        instance_id: 0
+      - x: 394751
+        y: 315414
+        z: 1761
+        angle: -230
+        instance_id: 0
+      - x: 377582
+        y: 327450
+        z: -169
+        angle: -61
+        instance_id: 0
+      - x: 379298
+        y: 331133
+        z: -20
+        angle: -6
+        instance_id: 0
+  252:
+    name: Fusion Ice King
+    event_name: Knishmas
+    placements:
+      - x: 401263
+        y: 290764
+        z: -4898
+        angle: 110
+        instance_id: 142
+  3144:
+    name: Fusion Chowder
+    event_name: Knishmas
+    placements:
+      - x: 749153
+        y: 647248
+        z: -7649
+        angle: -152
+        instance_id: 130
   3408:
     name: Birthday Basher
     event_name: BirthdayBash
@@ -300,8 +1811,123 @@ extra_eggs:
   129:
     name: Secret Snail Egg (Christmas 2019 07 06)
     event_name: Knishmas
-    x: 395074
-    y: 327118
-    z: -5686
-    angle: 0
-    instance_id: 0
+    placements:
+      - x: 396388
+        y: 333573
+        z: 2601
+        angle: 0
+        instance_id: 0
+  60:
+    name: Freezone Jump
+    event_name: Knishmas
+    placements:
+      - x: 389550
+        y: 330177
+        z: 6983
+        angle: 0
+        instance_id: 0
+      - x: 389583
+        y: 330045
+        z: 6985
+        angle: 0
+        instance_id: 0
+      - x: 389512
+        y: 330076
+        z: 6986
+        angle: 0
+        instance_id: 0
+      - x: 392288
+        y: 332003
+        z: 6592
+        angle: 0
+        instance_id: 0
+      - x: 384767
+        y: 333303
+        z: 4632
+        angle: 0
+        instance_id: 0
+      - x: 384678
+        y: 333442
+        z: 4621
+        angle: 0
+        instance_id: 0
+      - x: 384785
+        y: 333419
+        z: 4620
+        angle: 0
+        instance_id: 0
+      - x: 384546
+        y: 322032
+        z: 1813
+        angle: 0
+        instance_id: 0
+      - x: 384535
+        y: 321865
+        z: 1812
+        angle: 0
+        instance_id: 0
+      - x: 384463
+        y: 321993
+        z: 1816
+        angle: 0
+        instance_id: 0
+      - x: 390445
+        y: 322608
+        z: 889
+        angle: 0
+        instance_id: 0
+      - x: 390444
+        y: 322442
+        z: 884
+        angle: 0
+        instance_id: 0
+      - x: 390388
+        y: 322534
+        z: 889
+        angle: 0
+        instance_id: 0
+      - x: 393459
+        y: 321753
+        z: 268
+        angle: 0
+        instance_id: 0
+      - x: 393404
+        y: 321569
+        z: 266
+        angle: 0
+        instance_id: 0
+      - x: 393381
+        y: 321673
+        z: 271
+        angle: 0
+        instance_id: 0
+      - x: 399928
+        y: 321196
+        z: -649
+        angle: 0
+        instance_id: 0
+      - x: 399767
+        y: 321237
+        z: -654
+        angle: 0
+        instance_id: 0
+      - x: 399844
+        y: 321279
+        z: -654
+        angle: 0
+        instance_id: 0
+      - x: 388653
+        y: 330240
+        z: -901
+        angle: 0
+        instance_id: 0
+      - x: 388871
+        y: 330263
+        z: -901
+        angle: 0
+        instance_id: 0
+      - x: 388780
+        y: 330184
+        z: -901
+        angle: 0
+        instance_id: 0
