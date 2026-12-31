@@ -24,6 +24,8 @@ shiny:
   - 138
 transportation:
   - -1
+crafting:
+  - -1
 backitem:
   - 106
   - 107

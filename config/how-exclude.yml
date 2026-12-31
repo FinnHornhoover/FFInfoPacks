@@ -615,6 +615,18 @@ transportation:
           map:
             - key: m_iNPCID
               register_usages_by: m_iVehicleID
+crafting:
+  step_crafting_data:
+    ids:
+      from: xdt.m_pCraftingTable.m_pCraftingData
+      filter:
+        - by: m_iRecipeID
+          values: <excluded_ids>
+      map:
+        - key: m_iRecipeID
+    exclude:
+      from: xdt.m_pCraftingTable.m_pCraftingData
+      matching: m_iRecipeID
 <type>item:
   step_item_data:
     ids:
