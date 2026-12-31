@@ -39,6 +39,8 @@ ITEM_TYPES = [
     "CRATE",
     "Vehicle",
 ]
+TYPE_ID_GENERAL = ITEM_TYPES.index("General")
+TYPE_ID_CRATE = ITEM_TYPES.index("CRATE")
 WEAPON_TYPES = [
     "None",
     "Melee",
@@ -240,9 +242,11 @@ TRANSPORTATION_MOVE_TYPES = [
     "MonkeySkyway",
     "Slider",
 ]
+CRAFTING_WILDCARD = -1
 SOURCE_TYPE_ID_FIELD_MAP = {
     "CharacterCreation": "GenderID",
     "CodeItem": "Code",
+    "Crafting": "RecipeID",
     "Vendor": "NPCTypeID",
     "Egg": "EggTypeID",
     "Racing": "EPID",
@@ -253,6 +257,7 @@ SOURCE_TYPE_ID_FIELD_MAP = {
 }
 SOURCE_TYPE_NAME_FIELD_MAP = {
     "CharacterCreation": "Gender",
+    "Crafting": "RecipeName",
     "Vendor": "NPCName",
     "Egg": "EggName",
     "Racing": "InstanceName",
@@ -319,6 +324,12 @@ def locate_coordinates(area_info: dict, x: int, y: int) -> dict:
 
 def to_area_tag(area_obj: dict) -> str:
     return "{AreaName} - {ZoneName}".format(**area_obj)
+
+
+def iter_extra_placements(extras: dict):
+    for type_id, info in extras.items():
+        for placement in info.get("placements", [info]):
+            yield type_id, {**info, **placement}
 
 
 def get_task_chains(sources: dict, mission_info_obj: dict, task_list: list[dict]) -> tuple[dict[int, str], list[dict]]:
@@ -553,7 +564,7 @@ def construct_item_info_data(sources: dict[str, dict]) -> None:
             name = str_obj["m_strName"]
             description = str_obj["m_strComment"]
 
-            if i in [7, 9]:
+            if i in [TYPE_ID_GENERAL, TYPE_ID_CRATE]:
                 rarity_id = 1
                 gender_id = 0
                 required_level = 0
@@ -586,7 +597,7 @@ def construct_item_info_data(sources: dict[str, dict]) -> None:
 
             content_level = required_level
 
-            if i == 9:
+            if i == TYPE_ID_CRATE:
                 try:
                     content_level = int(name.split("Lv")[0])
                 except:
@@ -904,7 +915,7 @@ def construct_npc_mob_info_data(sources: dict[str, dict]) -> None:
                 sources["npc_mob_info"][follower_mob_type_id][str_follower_id] = sources["mob_info"][follower_mob_type_id][str_follower_id]
 
     # add additional NPCs
-    for i, (npc_type_id, additional_npc_info) in enumerate(sources["extra_npcs"].items()):
+    for i, (npc_type_id, additional_npc_info) in enumerate(iter_extra_placements(sources["extra_npcs"])):
         if npc_type_id not in sources["npc_type_info"]:
             continue
 
@@ -927,7 +938,7 @@ def construct_npc_mob_info_data(sources: dict[str, dict]) -> None:
         sources["npc_mob_info"][npc_type_id][str(npc_id)] = sources["npc_info"][npc_type_id][str(npc_id)]
 
     # add additional mobs
-    for i, (mob_type_id, additional_mob_info) in enumerate(sources["extra_mobs"].items()):
+    for i, (mob_type_id, additional_mob_info) in enumerate(iter_extra_placements(sources["extra_mobs"])):
         if mob_type_id not in sources["mob_type_info"]:
             continue
 
@@ -1021,7 +1032,7 @@ def construct_egg_data(sources: dict[str, dict]) -> None:
         egg_effect_id = egg_type_obj["EffectId"]
         egg_skill_obj = skill_data_list[egg_effect_id]
         egg_crate_id = egg_type_obj["DropCrateId"]
-        egg_crate_item_str_id = f"09{SEP}{egg_crate_id:04d}"
+        egg_crate_item_str_id = f"{TYPE_ID_CRATE:02d}{SEP}{egg_crate_id:04d}"
 
         sources["egg_type_info"][egg_type_id] = {
             "ID": egg_type_id,
@@ -1060,7 +1071,7 @@ def construct_egg_data(sources: dict[str, dict]) -> None:
         }
 
     # add additional eggs
-    for i, (egg_type_id, additional_egg_info) in enumerate(sources["extra_eggs"].items()):
+    for i, (egg_type_id, additional_egg_info) in enumerate(iter_extra_placements(sources["extra_eggs"])):
         if egg_type_id not in sources["egg_type_info"]:
             continue
 
@@ -1543,7 +1554,7 @@ def construct_nano_data(sources: dict) -> None:
         nano_tune_name = nano_tune_string_list[nano_tune_obj["m_iTuneName"]]["m_strName"]
         nano_tune_type_name = nano_tune_string_list[nano_tune_obj["m_iTuneName"]]["m_strComment1"]
         nano_tune_comment = nano_tune_string_list[nano_tune_obj["m_iComment"]]["m_strComment"]
-        item_str_id = f"07{SEP}{nano_tune_obj['m_iReqItemID']:04d}"
+        item_str_id = f"{TYPE_ID_GENERAL:02d}{SEP}{nano_tune_obj['m_iReqItemID']:04d}"
         skill_id = nano_tune_obj["m_iSkillID"]
         skill_obj = skill_data_list[skill_id]
 
@@ -1668,9 +1679,9 @@ def construct_ep_instance_data(sources: dict) -> None:
             "RankScores": racing_obj["RankScores"],
             "StarsToItemRewards": {
                 5 - i: {
-                    "ItemTypeID": 9,
+                    "ItemTypeID": TYPE_ID_CRATE,
                     "ItemID": item_id,
-                    "Item": sources["item_info"][f"09{SEP}{item_id:04d}"],
+                    "Item": sources["item_info"][f"{TYPE_ID_CRATE:02d}{SEP}{item_id:04d}"],
                     "RankScore": rank_score,
                 }
                 for i, (rank_score, item_id) in enumerate(zip(racing_obj["RankScores"], racing_obj["Rewards"]))
@@ -1945,6 +1956,84 @@ def construct_combination_data(sources: dict) -> None:
         }
 
 
+def construct_crafting_data(sources: dict) -> None:
+    sources["crafting_info"] = {}
+
+    def crafting_item_info(item_id: int, type_id: int, option: int, slot: int, action: str, original: dict | None = None) -> dict:
+        is_output = action == "Output"
+        resolved_id = original["ItemID"] if is_output and item_id == CRAFTING_WILDCARD else item_id
+        resolved_type = original["TypeID"] if is_output and type_id == CRAFTING_WILDCARD else type_id
+        resolved_option = original["Option"] if is_output and option == CRAFTING_WILDCARD else option
+        item = (
+            sources["item_info"].get(f"{resolved_type:02d}{SEP}{resolved_id:04d}")
+            if resolved_id != CRAFTING_WILDCARD and resolved_type != CRAFTING_WILDCARD
+            else None
+        )
+
+        type_name = ITEM_TYPES[resolved_type] if resolved_type != CRAFTING_WILDCARD else None
+        is_combinable = type_name in ["Weapon", "Body", "Legs", "Shoes"]
+        appearance_id = (
+            (resolved_option >> 16)
+            if is_combinable and resolved_option >= (1 << 16)
+            else CRAFTING_WILDCARD
+        )
+        appearance_item = (
+            sources["item_info"].get(f"{resolved_type:02d}{SEP}{appearance_id:04d}")
+            if appearance_id != CRAFTING_WILDCARD and resolved_type != CRAFTING_WILDCARD
+            else None
+        )
+
+        quantity = 1 if resolved_type != CRAFTING_WILDCARD else None
+        quantity_mode = "exact" if quantity is not None else "unspecified"
+        if resolved_type == TYPE_ID_GENERAL:
+            if is_output and option == CRAFTING_WILDCARD:
+                quantity, quantity_mode = None, "unchanged"
+            else:
+                quantity, quantity_mode = option, ("exact" if is_output else "minimum")
+
+        return {
+            "Slot": slot,
+            "Action": action,
+            "ItemID": item_id,
+            "TypeID": type_id,
+            "Type": type_name,
+            "Option": option,
+            "Quantity": quantity,
+            "QuantityMode": quantity_mode,
+            "Item": item,
+            "AppearanceItemID": appearance_id,
+            "AppearanceItem": appearance_item,
+        }
+
+    recipes = sources["xdt"].get("m_pCraftingTable", {}).get("m_pCraftingData", [])
+    for recipe in recipes:
+        recipe_id = recipe["m_iRecipeID"]
+        if recipe_id == 0:
+            continue
+
+        inputs = [
+            crafting_item_info(
+                recipe["m_aiInputItemID"][i], recipe["m_aiInputItemType"][i], recipe["m_aiInputItemOpt"][i],
+                i + 1, "Transformed" if i < recipe["m_iNumOutputs"] else "Consumed",
+            )
+            for i in range(recipe["m_iNumInputs"])
+        ]
+        outputs = [
+            crafting_item_info(
+                recipe["m_aiOutputItemID"][i], recipe["m_aiOutputItemType"][i], recipe["m_aiOutputItemOpt"][i],
+                i + 1, "Output", inputs[i],
+            )
+            for i in range(recipe["m_iNumOutputs"])
+        ]
+
+        sources["crafting_info"][recipe_id] = {
+            "ID": recipe_id,
+            "Comment": recipe.get("m_pstrComment", ""),
+            "Inputs": inputs,
+            "Outputs": outputs,
+        }
+
+
 def construct_egg_instance_region_grouped_data(sources: dict) -> None:
     sources["egg_instance_region_grouped_info"] = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
 
@@ -1995,6 +2084,21 @@ def construct_code_item_source_data(sources: dict) -> None:
     for code_item_obj in sources["code_item_info"].values():
         for item_str_id in code_item_obj["Items"]:
             sources["code_item_source_info"][item_str_id].append({"Code": code_item_obj["Code"]})
+
+
+def construct_crafting_source_data(sources: dict) -> None:
+    sources["crafting_source_info"] = defaultdict(list)
+
+    for recipe in sources["crafting_info"].values():
+        for output in recipe["Outputs"]:
+            if output["Item"] is None or output["ItemID"] == CRAFTING_WILDCARD or output["AppearanceItemID"] != CRAFTING_WILDCARD:
+                continue
+
+            sources["crafting_source_info"][output["Item"]["ID"]].append({
+                "RecipeID": recipe["ID"],
+                "RecipeName": recipe["Comment"],
+                "Quantity": output["Quantity"],
+            })
 
 
 def construct_vendor_source_data(sources: dict) -> None:
@@ -2284,7 +2388,7 @@ def construct_crate_item_source_data(sources: dict) -> None:
         rarity_weights_obj = sources["drops_map"]["RarityWeights"][crate_obj["RarityWeightID"]]
         item_reference_ids = sanitize_item_reference_ids(itemset_obj["ItemReferenceIDs"])
 
-        crate_str_id = f"09{SEP}{crate_id:04d}"
+        crate_str_id = f"{TYPE_ID_CRATE:02d}{SEP}{crate_id:04d}"
         crate_obj = sources["item_info"][crate_str_id]
 
         itemset_view = itemset_views[itemset_obj["ItemSetID"]]
@@ -2342,7 +2446,7 @@ def construct_crate_source_data(sources: dict) -> None:
     sources["crate_source_info"] = defaultdict(list)
 
     for item_str_id, item_obj in sources["item_info"].items():
-        if item_obj["TypeID"] != 9:
+        if item_obj["TypeID"] != TYPE_ID_CRATE:
             continue
 
         crate_id = item_obj["ItemID"]
@@ -2352,6 +2456,14 @@ def construct_crate_source_data(sources: dict) -> None:
             sources["crate_source_info"][crate_id].append({
                 "SourceType": "CodeItem",
                 "Source": code_item_obj,
+            })
+
+        # crafted crate source
+        for crafting_obj in sources["crafting_source_info"].get(item_str_id, []):
+            sources["crate_source_info"][crate_id].append({
+                "SourceType": "Crafting",
+                "Source": crafting_obj,
+                "SourceQuantity": crafting_obj["Quantity"],
             })
 
         # vendor npc crate source
@@ -2415,34 +2527,45 @@ def construct_item_source_data(sources: dict) -> None:
         item_name = item_obj["Name"]
         item_tag = f"{item_str_id}{SEP}{item_name}"
 
-        # character creation item source
-        for creation_item_obj in sources["character_creation_item_source_info"].get(item_str_id, []):
-            sources["item_source_info"][item_tag].append({
-                "SourceType": "CharacterCreation",
-                "Source": creation_item_obj,
-            })
+        # crates are handled by source_recurse below
+        # this flag skips a dupe for crate items that come from the below sources
+        if item_obj["TypeID"] != TYPE_ID_CRATE:
+            # character creation item source
+            for creation_item_obj in sources["character_creation_item_source_info"].get(item_str_id, []):
+                sources["item_source_info"][item_tag].append({
+                    "SourceType": "CharacterCreation",
+                    "Source": creation_item_obj,
+                })
 
-        # code item source
-        for code_item_obj in sources["code_item_source_info"].get(item_str_id, []):
-            sources["item_source_info"][item_tag].append({
-                "SourceType": "CodeItem",
-                "Source": code_item_obj,
-            })
+            # code item source
+            for code_item_obj in sources["code_item_source_info"].get(item_str_id, []):
+                sources["item_source_info"][item_tag].append({
+                    "SourceType": "CodeItem",
+                    "Source": code_item_obj,
+                })
 
-        # vendor npc crate source
-        for vendor_obj in sources["vendor_source_info"].get(item_str_id, []):
-            sources["item_source_info"][item_tag].append({
-                "SourceType": "Vendor",
-                "Source": vendor_obj,
-                "SourcePrice": vendor_obj["Price"],
-            })
+            # crafted item source
+            for crafting_obj in sources["crafting_source_info"].get(item_str_id, []):
+                sources["item_source_info"][item_tag].append({
+                    "SourceType": "Crafting",
+                    "Source": crafting_obj,
+                    "SourceQuantity": crafting_obj["Quantity"],
+                })
 
-        # mission reward crate source
-        for mission_reward_obj in sources["mission_reward_source_info"].get(item_str_id, []):
-            sources["item_source_info"][item_tag].append({
-                "SourceType": "MissionReward",
-                "Source": mission_reward_obj,
-            })
+            # vendor npc crate source
+            for vendor_obj in sources["vendor_source_info"].get(item_str_id, []):
+                sources["item_source_info"][item_tag].append({
+                    "SourceType": "Vendor",
+                    "Source": vendor_obj,
+                    "SourcePrice": vendor_obj["Price"],
+                })
+
+            # mission reward crate source
+            for mission_reward_obj in sources["mission_reward_source_info"].get(item_str_id, []):
+                sources["item_source_info"][item_tag].append({
+                    "SourceType": "MissionReward",
+                    "Source": mission_reward_obj,
+                })
 
         # crate content source
         def source_recurse(str_id: str) -> list[dict]:
@@ -2450,13 +2573,13 @@ def construct_item_source_data(sources: dict) -> None:
 
             if not crate_content_objs:
                 type_id, item_id = map(int, str_id.split(SEP))
-                return sources["crate_source_info"].get(item_id, []) if type_id == 9 else []
+                return sources["crate_source_info"].get(item_id, []) if type_id == TYPE_ID_CRATE else []
 
             crate_sources = []
 
             for crate_content_obj in crate_content_objs:
                 containing_crate_id = crate_content_obj["ContainingCrate"]["ItemID"]
-                containing_crate_str_id = f"09{SEP}{containing_crate_id:04d}"
+                containing_crate_str_id = f"{TYPE_ID_CRATE:02d}{SEP}{containing_crate_id:04d}"
                 boy_probability = Fraction(crate_content_obj["BoyOdds"])
                 girl_probability = Fraction(crate_content_obj["GirlOdds"])
 
@@ -2754,7 +2877,7 @@ def construct_valid_id_sets(sources: dict) -> None:
 
     # items that are valid are those that are obtainable by at least one source
     def source_valid(source_obj: dict) -> bool:
-        if source_obj["SourceType"] in ["CharacterCreation", "CodeItem", "Event"]:
+        if source_obj["SourceType"] in ["CharacterCreation", "CodeItem", "Crafting", "Event"]:
             return True
 
         if source_obj["SourceType"] == "Vendor":
@@ -2769,7 +2892,7 @@ def construct_valid_id_sets(sources: dict) -> None:
         if source_obj["SourceType"] == "Mob":
             return source_obj["Source"]["MobTypeID"] in sources["valid_mob_types"]
 
-        if source_obj["SourceType"] == "MissionReward":
+        if source_obj["SourceType"] in ["MissionReward", "MissionRewardCrate"]:
             return source_obj["Source"]["MissionID"] in sources["valid_missions"]
 
         return False
@@ -2825,6 +2948,7 @@ def export_json_source_info(out_info_dir: Path, sources: dict) -> None:
         "character_creation_item_info",
         "transportation_info",
         "combination_info",
+        "crafting_info",
         "item_source_info",
         "source_item_info",
         "crate_to_item_info",
@@ -2838,7 +2962,25 @@ def export_json_source_info(out_info_dir: Path, sources: dict) -> None:
 
 def export_csv_source_info(out_info_dir: Path, sources: dict) -> None:
     def short_item_str(v: dict) -> str:
-        return f"{v['ItemID']} {v['Name']} ({v['DisplayType']} Lv{v['ContentLevel']} {v['Description'] if v['TypeID'] == 9 and len(v['Description']) < 30 else v['Rarity']})"
+        return f"{v['ItemID']} {v['Name']} ({v['DisplayType']} Lv{v['ContentLevel']} {v['Description'] if v['TypeID'] == TYPE_ID_CRATE and len(v['Description']) < 30 else v['Rarity']})"
+
+    def crafting_item_str(v: dict) -> str:
+        is_combined = v["AppearanceItemID"] != CRAFTING_WILDCARD
+        item = v["AppearanceItem"] if is_combined else v["Item"]
+        item_id = v["AppearanceItemID"] if is_combined else v["ItemID"]
+        type_name = v["Type"] or "item"
+        if item:
+            item_string = short_item_str(item)
+        elif item_id == CRAFTING_WILDCARD:
+            item_string = f"Any {type_name}"
+        else:
+            item_string = f"{item_id} Unknown item ({type_name})"
+
+        if is_combined:
+            item_string = f"Combined {item_string}"
+
+        quantity = v["Quantity"] if v["Quantity"] is not None else ("unchanged" if v["QuantityMode"] == "unchanged" else "unknown")
+        return f"{v['Action']} Slot {v['Slot']}: {item_string} x {quantity} ({v['QuantityMode']})"
 
     def get_instance_area_name(v: dict) -> str:
         return sources["instance_info"].get(v.get("InstanceID", 0), {"Name": v["AreaZone"]})["Name"]
@@ -3047,6 +3189,12 @@ def export_csv_source_info(out_info_dir: Path, sources: dict) -> None:
             "LooksItemPriceMultiplier": "Looks Item Price Multp.",
             "StatsItemPriceMultiplier": "Stats Item Price Multp.",
         },
+        "crafting_info": {
+            "ID": "Recipe ID",
+            "Comment": "Description",
+            "Inputs": "Inputs",
+            "Outputs": "Outputs",
+        },
     }
     converters = {
         "player_info": {
@@ -3063,6 +3211,10 @@ def export_csv_source_info(out_info_dir: Path, sources: dict) -> None:
         },
         "character_creation_item_info": {
             "Items": lambda obj: "\n".join(map(short_item_str, obj["Items"].values())),
+        },
+        "crafting_info": {
+            "Inputs": lambda obj: "\n".join(crafting_item_str(item) for item in obj["Inputs"]),
+            "Outputs": lambda obj: "\n".join(crafting_item_str(item) for item in obj["Outputs"]),
         },
         "egg_info": {
             "TypeName": lambda obj: f"{obj['TypeName']} ({obj['TypeComment']} {obj['TypeExtraComment']})",
@@ -3151,16 +3303,22 @@ def export_csv_source_info(out_info_dir: Path, sources: dict) -> None:
         "SourceBoyProbability": "Odds (Boy)",
         "SourceGirlProbability": "Odds (Girl)",
         "SourcePrice": "Price",
+        "SourceQuantity": "Quantity",
         "SourceStars": "Stars",
         "SourceMinScore": "Min. Score",
     }
     source_formatters = {
+        "SourceQuantity": lambda v: v if v is not None else "Unchanged",
         "BoyProbability": lambda v: f"1 / {math.ceil(1 / v)}" if v > 0 else "Impossible",
         "GirlProbability": lambda v: f"1 / {math.ceil(1 / v)}" if v > 0 else "Impossible",
         "SourceBoyProbability": lambda v: f"1 / {math.ceil(1 / v)}" if v > 0 else "Impossible",
         "SourceGirlProbability": lambda v: f"1 / {math.ceil(1 / v)}" if v > 0 else "Impossible",
     }
     extra_info_getters = {
+        "Crafting": lambda src_id, include_coordinate: "\n".join(
+            crafting_item_str(item)
+            for item in sources["crafting_info"][src_id]["Inputs"]
+        ),
         "Mob": lambda src_id, include_coordinate: "\n".join(
             ["Lv{Level} {ColorType}".format(**sources["mob_type_info"][src_id])] +
             sorted({
@@ -3216,7 +3374,7 @@ def export_csv_source_info(out_info_dir: Path, sources: dict) -> None:
                 )
                 for v in crate_items
             ])
-            crate_str_id = f"09{SEP}{crate_id:04d}"
+            crate_str_id = f"{TYPE_ID_CRATE:02d}{SEP}{crate_id:04d}"
             crate_obj = sources["item_info"][crate_str_id]
 
             writer.writerow({
@@ -3419,10 +3577,12 @@ def extract_derived_info(
     construct_code_item_data(sources)
     construct_character_creation_item_data(sources)
     construct_combination_data(sources)
+    construct_crafting_data(sources)
     construct_egg_instance_region_grouped_data(sources)
     construct_npc_instance_region_grouped_data(sources)
     construct_mob_instance_region_grouped_data(sources)
     construct_code_item_source_data(sources)
+    construct_crafting_source_data(sources)
     construct_character_creation_item_source_data(sources)
     construct_vendor_source_data(sources)
     construct_racing_source_data(sources)
